@@ -235,16 +235,31 @@ public class PinyinIME extends InputMethodService {
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (processKey(event, 0 != event.getRepeatCount())) return true;
+        if (processKey(event, 0 != event.getRepeatCount())) {
+            if(KeyEvent.KEYCODE_MENU == keyCode){
+                return false;
+            }else{
+                return true;
+            }
+        }
+
         return super.onKeyDown(keyCode, event);
     }
 
     @Override
     public boolean onKeyUp(int keyCode, KeyEvent event) {
-    	dismissCandidateWindow();
-        if (processKey(event, true)) return true;
+        dismissCandidateWindow();
+        if (processKey(event, true)){
+            if(KeyEvent.KEYCODE_MENU == keyCode){
+                    return false;
+                    }
+            else{
+                    return true;
+                    }
+        }
         return super.onKeyUp(keyCode, event);
     }
+
 
     private boolean processKey(KeyEvent event, boolean realAction) {
         if (ImeState.STATE_BYPASS == mImeState) return false;
