@@ -550,7 +550,12 @@ public class InputModeSwitcher {
 
         if (english) {
             // If the application request English mode, we switch to it.
-            newInputMode = MODE_HKB_ENGLISH;
+            if ((mRecentLauageInputMode & MASK_LANGUAGE) == MASK_LANGUAGE_CN) {
+                newInputMode = MODE_HKB_CHINESE;
+            } else {
+                newInputMode = MODE_HKB_ENGLISH;
+            }
+            //newInputMode = MODE_HKB_ENGLISH;
         } else {
             // If the application do not request English mode, we will
             // try to keep the previous mode to input language text.
