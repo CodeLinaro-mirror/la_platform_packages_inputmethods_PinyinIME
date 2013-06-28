@@ -197,6 +197,10 @@ public class InputModeSwitcher {
      * Mode for inputing English with a hardware keyboard
      */
     public static final int MODE_HKB_ENGLISH = (MASK_LANGUAGE_EN);
+	
+	private static final int MASK_LANGUAGE_EN_SMART = 0x03000000;
+
+	public static final int MODE_SKB_ENGLISH_SMART=(MASK_SKB_LAYOUT_QWERTY|MASK_LANGUAGE_EN_SMART);
 
     /**
      * Unset mode.
@@ -550,7 +554,12 @@ public class InputModeSwitcher {
 
         if (english) {
             // If the application request English mode, we switch to it.
-            newInputMode = MODE_HKB_ENGLISH;
+            if ((mRecentLauageInputMode & MASK_LANGUAGE) == MASK_LANGUAGE_CN) {
+                newInputMode = MODE_HKB_CHINESE;
+            } else {
+                newInputMode = MODE_HKB_ENGLISH;
+            }
+            //newInputMode = MODE_HKB_ENGLISH;
         } else {
             // If the application do not request English mode, we will
             // try to keep the previous mode to input language text.

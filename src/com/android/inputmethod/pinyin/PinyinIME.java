@@ -50,6 +50,9 @@ import android.widget.PopupWindow;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Vector;
+import android.widget.ImageButton;
+
+
 
 /**
  * Main class of the Pinyin input method.
@@ -165,6 +168,16 @@ public class PinyinIME extends InputMethodService {
      */
     private EnglishInputProcessor mImEn;
 
+	 /**
+     * The left arrow button used to show previous page.
+     */
+    private ImageButton mLeftArrowBtn;
+
+    /**
+     * The right arrow button used to show next page.
+     */
+    private ImageButton mRightArrowBtn;
+
     // receive ringer mode changes
     private BroadcastReceiver mReceiver = new BroadcastReceiver() {
         @Override
@@ -235,7 +248,14 @@ public class PinyinIME extends InputMethodService {
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (processKey(event, 0 != event.getRepeatCount())) return true;
+        if (processKey(event, 0 != event.getRepeatCount())) {
+            if(KeyEvent.KEYCODE_MENU == keyCode){
+                return false;
+            }else{
+                return true;
+            }
+        }
+
         return super.onKeyDown(keyCode, event);
     }
 
@@ -245,9 +265,17 @@ public class PinyinIME extends InputMethodService {
     		{
     			dismissCandidateWindow();
     		}
-        if (processKey(event, true)) return true;
+        if (processKey(event, true)){
+            if(KeyEvent.KEYCODE_MENU == keyCode){
+                    return false;
+                    }
+            else{
+                    return true;
+                    }
+        }
         return super.onKeyUp(keyCode, event);
     }
+
 
     private boolean processKey(KeyEvent event, boolean realAction) {
         if (ImeState.STATE_BYPASS == mImeState) return false;
@@ -819,6 +847,7 @@ public class PinyinIME extends InputMethodService {
 
         mImeState = ImeState.STATE_IDLE;
         mDecInfo.reset();
+		mCandidatesContainer.showCandidates(mDecInfo, false);
 
         if (null != mComposingView) mComposingView.reset();
         if (resetInlineText) commitResultText("");
@@ -929,7 +958,7 @@ public class PinyinIME extends InputMethodService {
         if (mEnvironment.needDebug()) {
             Log.d(TAG, "onCreateCandidatesView.");
         }
-
+		
         LayoutInflater inflater = getLayoutInflater();
         // Inflate the floating container view
         mFloatingContainer = (LinearLayout) inflater.inflate(
@@ -937,6 +966,7 @@ public class PinyinIME extends InputMethodService {
 
         // The first child is the composing view.
         mComposingView = (ComposingView) mFloatingContainer.getChildAt(0);
+		/*//yaosongting del
 
         mCandidatesContainer = (CandidatesContainer) inflater.inflate(
                 R.layout.candidates_container, null);
@@ -948,6 +978,8 @@ public class PinyinIME extends InputMethodService {
                 R.drawable.candidate_balloon_bg));
         mCandidatesContainer.initialize(mChoiceNotifier, mCandidatesBalloon,
                 mGestureDetectorCandidates);
+		*/
+		//yaosongting del end 
 
         // The floating window
         if (null != mFloatingWindow && mFloatingWindow.isShowing()) {
@@ -959,7 +991,8 @@ public class PinyinIME extends InputMethodService {
         mFloatingWindow.setBackgroundDrawable(null);
         mFloatingWindow.setInputMethodMode(PopupWindow.INPUT_METHOD_NOT_NEEDED);
         mFloatingWindow.setContentView(mFloatingContainer);
-
+		if(true)
+			return null;
         setCandidatesViewShown(true);
         return mCandidatesContainer;
     }
@@ -981,6 +1014,11 @@ public class PinyinIME extends InputMethodService {
             updateIcon(mInputModeSwitcher.switchModeForUserKey(keyCode));
             resetToIdleState(false);
             mSkbContainer.updateInputMode();
+		if((mInputModeSwitcher.getInputMode()!=mInputModeSwitcher.MODE_SKB_CHINESE)&&(mInputModeSwitcher.getInputMode()!=mInputModeSwitcher.MODE_SKB_ENGLISH_SMART))
+		    mCandidatesContainer.setVisibility(View.GONE);
+			else
+			if((mInputModeSwitcher.getInputMode()==mInputModeSwitcher.MODE_SKB_CHINESE)||(mInputModeSwitcher.getInputMode()==mInputModeSwitcher.MODE_SKB_ENGLISH_SMART))	
+		    mCandidatesContainer.setVisibility(View.VISIBLE);
         } else {
             if (sKey.isKeyCodeKey()) {
                 KeyEvent eDown = new KeyEvent(0, 0, KeyEvent.ACTION_DOWN,
@@ -1030,7 +1068,7 @@ public class PinyinIME extends InputMethodService {
                     + mCandidatesContainer);
         }
 
-        setCandidatesViewShown(true);
+        //setCandidatesViewShown(true);
 
         if (null != mSkbContainer) mSkbContainer.requestLayout();
 
@@ -1038,11 +1076,15 @@ public class PinyinIME extends InputMethodService {
             resetToIdleState(false);
             return;
         }
+		updateComposingText(showComposingView);
+          mCandidatesContainer.showCandidates(mDecInfo,
+            false);
+          mFloatingWindowTimer.postShowFloatingWindow();
 
-        updateComposingText(showComposingView);
-        mCandidatesContainer.showCandidates(mDecInfo,
-                ImeState.STATE_COMPOSING != mImeState);
-        mFloatingWindowTimer.postShowFloatingWindow();
+        //updateComposingText(showComposingView);
+        //mCandidatesContainer.showCandidates(mDecInfo,
+         //       ImeState.STATE_COMPOSING != mImeState);
+       // mFloatingWindowTimer.postShowFloatingWindow();
     }
 
     private void dismissCandidateWindow() {
@@ -1100,12 +1142,30 @@ public class PinyinIME extends InputMethodService {
             Log.d(TAG, "onCreateInputView.");
         }
         LayoutInflater inflater = getLayoutInflater();
-        mSkbContainer = (SkbContainer) inflater.inflate(R.layout.skb_container,
-                null);
+        //mSkbContainer = (SkbContainer) inflater.inflate(R.layout.skb_container,
+        //        null);
+        LinearLayout mContainer=(LinearLayout)inflater.inflate(R.layout.skb_container, null);
+
+		mLeftArrowBtn = (ImageButton)mContainer.findViewById(R.id.arrow_left_btn);
+        mRightArrowBtn = (ImageButton)mContainer.findViewById(R.id.arrow_right_btn);
+		showArrow(mLeftArrowBtn, false);
+        showArrow(mRightArrowBtn, false);
+		
+        mCandidatesContainer = (CandidatesContainer)mContainer.getChildAt(0) ;
+        mCandidatesBalloon = new BalloonHint(this, mCandidatesContainer,
+                MeasureSpec.UNSPECIFIED);
+        mCandidatesBalloon.setBalloonBackground(getResources().getDrawable(
+                R.drawable.candidate_balloon_bg));
+        mCandidatesContainer.initialize(mChoiceNotifier, mCandidatesBalloon,
+                mGestureDetectorCandidates);
+		
+		mSkbContainer= (SkbContainer)mContainer.getChildAt(1);
+		
         mSkbContainer.setService(this);
         mSkbContainer.setInputModeSwitcher(mInputModeSwitcher);
         mSkbContainer.setGestureDetector(mGestureDetectorSkb);
-        return mSkbContainer;
+        //return mSkbContainer;
+        return mContainer;
     }
 
     @Override
@@ -1129,6 +1189,13 @@ public class PinyinIME extends InputMethodService {
         updateIcon(mInputModeSwitcher.requestInputWithSkb(editorInfo));
         resetToIdleState(false);
         mSkbContainer.updateInputMode();
+
+		if((mInputModeSwitcher.getInputMode()!=mInputModeSwitcher.MODE_SKB_CHINESE)&&(mInputModeSwitcher.getInputMode()!=mInputModeSwitcher.MODE_SKB_ENGLISH_SMART))
+		 mCandidatesContainer.setVisibility(View.GONE);
+	     else
+	     if((mInputModeSwitcher.getInputMode()==mInputModeSwitcher.MODE_SKB_CHINESE)||(mInputModeSwitcher.getInputMode()==mInputModeSwitcher.MODE_SKB_ENGLISH_SMART))	
+		 mCandidatesContainer.setVisibility(View.VISIBLE);
+		
         setCandidatesViewShown(false);
     }
 
@@ -1237,6 +1304,14 @@ public class PinyinIME extends InputMethodService {
         window.addFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
         mOptionsDialog.show();
     }
+
+    private void showArrow(ImageButton arrowBtn, boolean show) {
+        if (show)
+            arrowBtn.setVisibility(View.VISIBLE);
+        else
+            arrowBtn.setVisibility(View.INVISIBLE);
+    }
+
 
     private void launchSettings() {
         Intent intent = new Intent();
