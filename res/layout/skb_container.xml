@@ -13,45 +13,6 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  android:id="@+id/skb_container"
-  android:orientation="vertical"
-  android:layout_width="match_parent"
-  android:layout_height="wrap_content">
-<com.android.inputmethod.pinyin.CandidatesContainer
-			xmlns:android="http://schemas.android.com/apk/res/android" 
-			android:id="@+id/candidates_container"
-			android:background="@drawable/cands_container_bg" 
-			android:orientation="horizontal"
-			android:layout_width="match_parent" 
-			android:layout_height="100dip">
-	   
-	
-			<ImageButton android:id="@+id/arrow_left_btn"
-				android:background="@drawable/arrow_bg" android:src="@drawable/arrow_left"
-				android:layout_height="match_parent" android:layout_width="40dip"
-				android:clickable="true" android:layout_alignParentLeft="true"/>
-	
-			<ImageButton android:id="@+id/arrow_right_btn"
-				android:background="@drawable/arrow_bg" android:src="@drawable/arrow_right"
-				android:layout_width="40dip" android:layout_height="match_parent"
-				android:clickable="true" android:layout_alignParentRight="true" />
-	
-			<ViewFlipper android:id="@+id/candidate_flipper"
-				android:layout_width="match_parent" android:layout_height="match_parent"
-				android:layout_toLeftOf="@id/arrow_right_btn"
-				android:layout_toRightOf="@id/arrow_left_btn">
-				<view class="com.android.inputmethod.pinyin.CandidateView"
-					android:id="@+id/candidate_view1" 
-					android:layout_width="match_parent"
-					android:layout_height="match_parent" />
-				<view class="com.android.inputmethod.pinyin.CandidateView"
-					android:id="@+id/candidate_view2" 
-					 android:layout_width="match_parent"
-					android:layout_height="match_parent" />
-			</ViewFlipper>
-</com.android.inputmethod.pinyin.CandidatesContainer>
-
 <com.android.inputmethod.pinyin.SkbContainer xmlns:android="http://schemas.android.com/apk/res/android"
   android:orientation="vertical"
   android:background="@drawable/skb_container_bg"
@@ -74,5 +35,3 @@
      android:layout_height="wrap_content"/>
   </ViewFlipper>
 </com.android.inputmethod.pinyin.SkbContainer>
-
-</LinearLayout>
