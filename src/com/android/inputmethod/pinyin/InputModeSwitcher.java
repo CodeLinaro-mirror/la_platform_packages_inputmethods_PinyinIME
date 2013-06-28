@@ -197,10 +197,6 @@ public class InputModeSwitcher {
      * Mode for inputing English with a hardware keyboard
      */
     public static final int MODE_HKB_ENGLISH = (MASK_LANGUAGE_EN);
-	
-	private static final int MASK_LANGUAGE_EN_SMART = 0x03000000;
-
-	public static final int MODE_SKB_ENGLISH_SMART=(MASK_SKB_LAYOUT_QWERTY|MASK_LANGUAGE_EN_SMART);
 
     /**
      * Unset mode.
