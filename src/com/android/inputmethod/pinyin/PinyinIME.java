@@ -241,7 +241,10 @@ public class PinyinIME extends InputMethodService {
 
     @Override
     public boolean onKeyUp(int keyCode, KeyEvent event) {
-    	dismissCandidateWindow();
+    	if(!(mEnvironment.hasHardKeyboard()))//not use hard keyboard
+    		{
+    			dismissCandidateWindow();
+    		}
         if (processKey(event, true)) return true;
         return super.onKeyUp(keyCode, event);
     }
