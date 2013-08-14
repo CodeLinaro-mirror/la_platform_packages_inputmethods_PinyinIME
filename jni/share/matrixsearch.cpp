@@ -1153,6 +1153,13 @@ void MatrixSearch::prepare_candidates() {
   size_t lpi_num_full_match = 0;  // Number of items which are fully-matched.
   while (lma_size > 0) {
     size_t lma_num;
+
+    // if fixed_hzs_ >= kMaxLemmaSize will cause writing off the end of the array error, and
+    // libjni_pinyinime.so will crash.
+    if (fixed_hzs_ >= kMaxLemmaSize ) {
+        fixed_hzs_ = 0;
+    }
+
     lma_num = get_lpis(spl_id_ + fixed_hzs_, lma_size,
                        lpi_items_ + lpi_total_,
                        size_t(kMaxLmaPsbItems - lpi_total_),
