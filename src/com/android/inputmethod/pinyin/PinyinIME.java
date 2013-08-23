@@ -249,6 +249,12 @@ public class PinyinIME extends InputMethodService {
         if (ImeState.STATE_BYPASS == mImeState) return false;
 
         int keyCode = event.getKeyCode();
+
+        if (KeyEvent.KEYCODE_VOLUME_UP == keyCode
+                || KeyEvent.KEYCODE_VOLUME_DOWN == keyCode) {
+            return false;
+        }
+
         // SHIFT-SPACE is used to switch between Chinese and English
         // when HKB is on.
         if (KeyEvent.KEYCODE_SPACE == keyCode && event.isShiftPressed()) {
