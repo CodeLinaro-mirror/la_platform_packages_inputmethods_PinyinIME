@@ -249,6 +249,12 @@ public class PinyinIME extends InputMethodService {
         if (ImeState.STATE_BYPASS == mImeState) return false;
 
         int keyCode = event.getKeyCode();
+
+        if (KeyEvent.KEYCODE_VOLUME_UP == keyCode
+                || KeyEvent.KEYCODE_VOLUME_DOWN == keyCode) {
+            return false;
+        }
+
         // SHIFT-SPACE is used to switch between Chinese and English
         // when HKB is on.
         if (KeyEvent.KEYCODE_SPACE == keyCode && event.isShiftPressed()) {
@@ -1132,6 +1138,14 @@ public class PinyinIME extends InputMethodService {
     public void onFinishInputView(boolean finishingInput) {
         if (mEnvironment.needDebug()) {
             Log.d(TAG, "onFinishInputView.");
+        }
+
+        // OptionsDialog maybe not dismiss when the input view is being hidden
+        // from the user(example press menu key), it will incorrect when the
+        // input view show again, so OptionsDialog need dismiss when the input
+        // view is being hidden.
+        if (mOptionsDialog != null && mOptionsDialog.isShowing()) {
+             mOptionsDialog.dismiss();
         }
         resetToIdleState(false);
         super.onFinishInputView(finishingInput);
