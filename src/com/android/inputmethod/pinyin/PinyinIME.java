@@ -374,6 +374,16 @@ public class PinyinIME extends InputMethodService {
                 if (!realAction) return true;
                 resetToIdleState(false);
                 return true;
+            } else if (keyCode == KeyEvent.KEYCODE_DEL
+                    && ImeState.STATE_APP_COMPLETION == mImeState) {
+                if (!realAction) return true;
+                if (SIMULATE_KEY_DELETE) {
+                    simulateKeyEventDownUp(keyCode);
+                } else {
+                    getCurrentInputConnection().deleteSurroundingText(1, 0);
+                }
+                resetToIdleState(false);
+                return true;
             }
         } else {
             if (keyCode == KeyEvent.KEYCODE_DEL) {
