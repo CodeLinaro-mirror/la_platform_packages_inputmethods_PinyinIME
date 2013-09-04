@@ -1032,7 +1032,7 @@ public class PinyinIME extends InputMethodService {
                     + mCandidatesContainer);
         }
 
-        setCandidatesViewShown(true);
+        setCandidatesViewShown(showComposingView);
 
         if (null != mSkbContainer) mSkbContainer.requestLayout();
 
