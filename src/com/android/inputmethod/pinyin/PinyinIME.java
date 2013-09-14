@@ -29,6 +29,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.preference.PreferenceManager;
+import android.text.InputType;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.GestureDetector;
@@ -2145,4 +2146,15 @@ public class PinyinIME extends InputMethodService {
             return mFixedLen;
         }
     }
+
+    @Override
+    public void onUpdateExtractingVisibility(EditorInfo ei) {
+        if (ei.inputType == InputType.TYPE_NULL) {
+            // No reason to show extract UI!
+            setExtractViewShown(false);
+            return;
+        }
+        setExtractViewShown(true);
+    }
+
 }
