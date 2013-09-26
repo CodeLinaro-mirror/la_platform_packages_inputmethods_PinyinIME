@@ -249,6 +249,12 @@ public class PinyinIME extends InputMethodService {
         if (ImeState.STATE_BYPASS == mImeState) return false;
 
         int keyCode = event.getKeyCode();
+
+        if (KeyEvent.KEYCODE_VOLUME_UP == keyCode
+                || KeyEvent.KEYCODE_VOLUME_DOWN == keyCode) {
+            return false;
+        }
+
         // SHIFT-SPACE is used to switch between Chinese and English
         // when HKB is on.
         if (KeyEvent.KEYCODE_SPACE == keyCode && event.isShiftPressed()) {
@@ -366,6 +372,16 @@ public class PinyinIME extends InputMethodService {
             if (keyCode == KeyEvent.KEYCODE_DEL &&
                     ImeState.STATE_PREDICT == mImeState) {
                 if (!realAction) return true;
+                resetToIdleState(false);
+                return true;
+            } else if (keyCode == KeyEvent.KEYCODE_DEL
+                    && ImeState.STATE_APP_COMPLETION == mImeState) {
+                if (!realAction) return true;
+                if (SIMULATE_KEY_DELETE) {
+                    simulateKeyEventDownUp(keyCode);
+                } else {
+                    getCurrentInputConnection().deleteSurroundingText(1, 0);
+                }
                 resetToIdleState(false);
                 return true;
             }
@@ -1026,7 +1042,7 @@ public class PinyinIME extends InputMethodService {
                     + mCandidatesContainer);
         }
 
-        setCandidatesViewShown(true);
+        setCandidatesViewShown(showComposingView);
 
         if (null != mSkbContainer) mSkbContainer.requestLayout();
 
