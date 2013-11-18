@@ -251,7 +251,8 @@ public class PinyinIME extends InputMethodService {
         int keyCode = event.getKeyCode();
 
         if (KeyEvent.KEYCODE_VOLUME_UP == keyCode
-                || KeyEvent.KEYCODE_VOLUME_DOWN == keyCode) {
+                || KeyEvent.KEYCODE_VOLUME_DOWN == keyCode
+                || KeyEvent.KEYCODE_MENU == keyCode) {
             return false;
         }
 
