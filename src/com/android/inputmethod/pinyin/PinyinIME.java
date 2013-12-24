@@ -1043,7 +1043,7 @@ public class PinyinIME extends InputMethodService {
                     + mCandidatesContainer);
         }
 
-        setCandidatesViewShown(showComposingView);
+        setCandidatesViewShown(true);
 
         if (null != mSkbContainer) mSkbContainer.requestLayout();
 
@@ -1095,7 +1095,11 @@ public class PinyinIME extends InputMethodService {
         mDecInfo.resetCandidates();
 
         if (null != mCandidatesContainer && mCandidatesContainer.isShown()) {
-            showCandidateWindow(false);
+            if (mDecInfo != null && mDecInfo.isCandidatesListEmpty()) {
+                setCandidatesViewShown(false);
+            } else {
+                showCandidateWindow(false);
+            }
         }
     }
 
