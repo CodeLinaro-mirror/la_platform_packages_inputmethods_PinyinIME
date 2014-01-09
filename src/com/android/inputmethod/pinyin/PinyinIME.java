@@ -1133,6 +1133,15 @@ public class PinyinIME extends InputMethodService {
         if (mEnvironment.needDebug()) {
             Log.d(TAG, "onFinishInputView.");
         }
+
+        // OptionsDialog maybe not dismiss when the input view is being hidden
+        // from the user(example press menu key), it will incorrect when the
+        // input view show again, so OptionsDialog need dismiss when the input
+        // view is being hidden.
+        if (mOptionsDialog != null && mOptionsDialog.isShowing()) {
+             mOptionsDialog.dismiss();
+             mOptionsDialog = null;
+        }
         resetToIdleState(false);
         super.onFinishInputView(finishingInput);
     }
