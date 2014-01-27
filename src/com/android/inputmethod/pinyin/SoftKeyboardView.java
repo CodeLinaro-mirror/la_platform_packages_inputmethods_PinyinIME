@@ -104,7 +104,8 @@ public class SoftKeyboardView extends View {
     private Vibrator mVibrator;
 
     /** Vibration pattern for key press. */
-    protected long[] mVibratePattern = new long[] {1, 20};
+
+    protected long[] mVibratePattern = new long[] {1, 50};
 
     /**
      * The dirty rectangle used to mark the area to re-draw during key press and
