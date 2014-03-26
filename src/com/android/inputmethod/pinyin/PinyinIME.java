@@ -389,6 +389,20 @@ public class PinyinIME extends InputMethodService {
                 sendKeyChar(' ');
                 return true;
             }
+            // If the InputMode is MODE_SKB_PHONE_SYM, we intercept the "Pause" and "Wait" key,
+            // then translate them to ',' and ';'.
+            if (mInputModeSwitcher.getInputMode() == InputModeSwitcher.MODE_SKB_PHONE_SYM
+                    && keyCode == KeyEvent.KEYCODE_P) {
+                if (!realAction) return true;
+                sendKeyChar(',');
+                return true;
+            }
+            if (mInputModeSwitcher.getInputMode() == InputModeSwitcher.MODE_SKB_PHONE_SYM
+                    && keyCode == KeyEvent.KEYCODE_W) {
+                if (!realAction) return true;
+                sendKeyChar(';');
+                return true;
+            }
         }
 
         return false;
