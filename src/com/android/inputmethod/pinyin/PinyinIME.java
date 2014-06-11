@@ -1296,7 +1296,8 @@ public class PinyinIME extends InputMethodService {
         public void run() {
             mCandidatesContainer.getLocationInWindow(mParentLocation);
 
-            if (!mFloatingWindow.isShowing()) {
+            if (!mFloatingWindow.isShowing()
+                    && ((View) mCandidatesContainer).getWindowToken() != null) {
                 mFloatingWindow.showAtLocation(mCandidatesContainer,
                         Gravity.LEFT | Gravity.TOP, mParentLocation[0],
                         mParentLocation[1] -mFloatingWindow.getHeight());
