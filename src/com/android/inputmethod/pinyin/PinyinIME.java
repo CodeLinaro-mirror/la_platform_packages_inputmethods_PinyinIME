@@ -1191,7 +1191,10 @@ public class PinyinIME extends InputMethodService {
 
     @Override public void onDisplayCompletions(CompletionInfo[] completions) {
         if (!isFullscreenMode()) return;
-        if (null == completions || completions.length <= 0) return;
+        if (null == completions || completions.length <= 0) {
+            resetCandidateWindow();
+            return;
+        }
         if (null == mSkbContainer || !mSkbContainer.isShown()) return;
 
         if (!mInputModeSwitcher.isChineseText() ||
