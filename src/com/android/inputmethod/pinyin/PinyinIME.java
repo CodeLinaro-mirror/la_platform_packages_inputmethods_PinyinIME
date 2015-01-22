@@ -1086,8 +1086,14 @@ public class PinyinIME extends InputMethodService {
 
     private void resetCandidateWindow() {
         if (mEnvironment.needDebug()) {
-            Log.d(TAG, "Candidates window is to be reset");
+            Log.d(TAG, "Candidates window is to be reset" +
+                    " candicateList size:" + mDecInfo.mCandidatesList.size());
         }
+
+        if (mDecInfo.isCandidatesListEmpty()) {
+            dismissCandidateWindow();
+        }
+
         if (null == mCandidatesContainer) return;
         try {
             mFloatingWindowTimer.cancelShowing();
